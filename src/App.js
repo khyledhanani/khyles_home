@@ -34,7 +34,7 @@ export default function App(){
         <img className="portrait" src="./headshot.JPG" alt="Khyle Dhanani" width="166" height="200" />
         <p>I studied computational statistics and machine learning at University College London and mathematics at the University of Waterloo. Most recently, I co-founded Look Alive, a fashion tech company we shut down in November 2026.</p>
         <p>I’m now most interested in general-purpose robotics, especially how robots learn to move and coordinate with one another and with humans.</p>
-        <p>I’m a huge Manchester United fan (it builds character). I also play chess and enjoy sim racing.</p>
+        <p>I’m a huge Manchester United fan. I also enjoy chess, sim racing and the occasional philosophy of mathematics book.</p>
       </section>
       <section className="journey">
         <h2>Journey</h2>
