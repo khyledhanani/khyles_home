@@ -1,402 +1,50 @@
-@import url('https://cdn.jsdelivr.net/npm/fira-code@6.2.0/distr/fira_code.css');
-
-* {
-    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-style: normal;
-    font-variant: normal;
-    line-height: 23px;
-    scroll-behavior: smooth;
-    font-size: 14px;
+*{box-sizing:border-box}
+body{background:#000;color:#f5f5f5;font:17px/1.55 Arial,sans-serif}
+#root{max-width:1050px;padding:0 5%;margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+header,nav,footer,.links{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:600}
+header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #303030}
+small,.links,summary{color:#b2c8ff}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:550}
+small{font:12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em;font-weight:bold}
+h1{font-size:22px;letter-spacing:-.035em}
+.intro{display:flow-root;padding:36px 0 48px}
+.portrait{float:right;margin:0 0 12px 40px;object-fit:cover;object-position:center 24%;border-radius:8px}
+.intro p{max-width:680px}
+.intro p+p{margin-top:16px}
+h2{font-size:24px;margin-bottom:18px}
+article{display:grid;grid-template-columns:21% 1fr 16%;gap:2%;border-top:1px solid #303030;padding:24px 0}
+article small{padding-top:5px}
+h3{font-size:21px;letter-spacing:-.035em}
+article p{margin:14px 0;color:#c5c5c5}
+summary{font-size:15px;cursor:pointer}
+article .links{flex-direction:column;align-items:flex-end;gap:10px}
+.journey{margin-bottom:46px}
+.journey ol{list-style:none;margin:24px 0 0;padding:0}
+.journey li{position:relative;display:grid;grid-template-columns:21% 1fr;gap:2%;color:#c5c5c5;padding-bottom:18px}
+.journey li:last-child{padding-bottom:0}
+.journey small{padding-top:4px;font-weight:400}
+.journey li:not(:last-child)::before,.journey li::after{content:"";position:absolute;left:19%;top:13px}
+.journey li:not(:last-child)::before{height:100%;width:1px;background:#393939}
+.journey li::after{width:7px;height:7px;background:#b2c8ff;border-radius:50%;transform:translate(-3px,-3px)}
+footer{margin:60px 0 20px;border-top:1px solid #303030;border-bottom:0}
+@media(max-width:850px){
+.journey li{display:block;padding-left:22px}
+.journey li:not(:last-child)::before,.journey li::after{left:4px}
+.journey small{display:block;margin-bottom:4px}
+article{grid-template-columns:1fr;gap:12px}
+article .links{flex-direction:row;gap:24px}
+article .links:empty{display:none}
+nav,footer{gap:13px;font-size:13px}
+small{font-size:11px}
+footer{flex-wrap:wrap}
 }
-
-/* Navigation bar and links */
-.header-container {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
-
-.nav-bar {
-  scroll-behavior: smooth;
-  display: flex;
-  justify-content: center;
-}
-
-.nav-bar {
-  display: flex;
-  justify-content: center;
-  top: 0;         /* Ensures it sticks to the top of the viewport */
-  left: 0;        /* Aligns to the left edge of the viewport */
-  right: 0;       /* Aligns to the right edge of the viewport */
-  position: fixed;/* Fixes the navbar's position relative to the viewport */
-  background-color: #fff; /* Gives a background color to ensure text is readable over page content */
-  z-index: 1000;  /* Ensures it stays on top of other content */
-}
-
-.nav-link {
-  margin: 0 20px; /* Slightly larger spacing */
-  text-decoration: none;
-  color: black;
-  font-size: 20px; /* Larger font size for better visibility */
-  padding: 10px; /* Larger click area */
-  position: relative; /* Positioning context for pseudo-elements */
-  overflow: hidden; /* Ensures the pseudo-element does not overflow */
-  transition: color 0.3s ease; /* Smooth transition for color */
-}
-
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: 0;
-  background: black; /* Color of the underline */
-  height: 2px; /* Thickness of the underline */
-  transition: right 0.3s ease; /* Transition for the animating effect */
-}
-
-.nav-link:hover::after {
-  right: 0; /* End state when hovered */
-}
-
-.nav-link:hover {
-  color: #555; /* Optional: change color on hover */
-}
-
-.about-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 80%;
-  margin-top: 20px;
-  margin-left: auto;  /* Centers the container horizontally */
-  margin-right: auto; /* Centers the container horizontally */
-}
-
-.about-image {
-    width: 200px;  /* Default width for larger screens */
-    height: auto;  /* Maintain aspect ratio */
-    border-radius: 50%;  /* Circular image */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* Subtle shadow for depth */
-    border: 3px solid #fff;  /* White border around the image */
-    margin-bottom: 20px;  /* Space below the image */
-    object-fit: cover;  /* Ensures the image covers the area without distorting */
-}
-
-.about-me {
-  width: 60%;
-  margin: 20px auto; /* Centers the HR horizontally */
-}
-
-/* Media queries for tablet devices */
-@media (max-width: 768px) {
-    .about-image {
-        width: 150px;  /* Smaller width for tablet devices */
-    }
-    .nav-link {
-        font-size: 12px; /* Smaller font size for tablet devices */
-        overflow: visible; /* Ensures the underline is visible */
-    }
-
-    .hiddenpart {
-      display: none;
-    }
-}
-
-/* Media queries for mobile devices */
-@media (max-width: 480px) {
-    .about-image {
-        width: 120px;  /* Even smaller width for mobile devices */
-    }
-}
-
-
-
-.content-flex {
-  display: flex;
-  align-items: flex-start; /* Aligns items at the top */
-  justify-content: center;
-  width: 100%;
-  gap: 20px; /* Adds space between the image and paragraph */
-}
-
-
-
-hr {
-  width: 60%;
-  margin: 20px auto; /* Centers the HR horizontally */
-  border: none;
-  height: 1px;
-  background-color: #ccc; /* Adjust color as needed */
-}
-
-.container {
-    margin: auto;
-    padding: 20px;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .about-content {
-        flex-direction: column;
-    }
-
-    .about-image {
-        margin: 0 auto 20px; /* Center image and add margin below on small screens */
-    }
-
-    .about-content p {
-        flex-basis: 100%; /* Full width on small screens */
-    }
-}
-
-/* Center content styles */
-.center-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.center-logo {
-  width: 400px;
-  height: auto;
-  margin: 20px 0;
-}
-
-.experience-projects-container {
-    display: flex;
-    justify-content: center; /* Ensures the container is centered */
-    align-items: flex-start; /* Keeps items aligned at the top */
-    padding: 40px 0; /* Adds more vertical padding for better spacing */
-    margin: auto; /* Centers the container horizontally */
-    gap: 30px; /* Adds space between the two columns */
-}
-
-.work-experience, .projects {
-    width: 60%; /* Adjust to 50% to equally divide the space */
-    padding: 20px;
-    background-color: #f8f9fa; /* A light background color for each section */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-    border-radius: 8px; /* Rounded corners for a modern look */
-}
-
-
-.work-experience h3, .projects h3 {
-    color: #343a40; /* Dark grey color for headers */
-    margin-bottom: 20px; /* More space below headers */
-}
-
-/* Project display styling */
-.PROJ ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.proj-list-container {
-  margin-top: 20px;
-  flex: 1;    
-}
-
-.PROJ li {
-    cursor: pointer;
-    padding: 10px 20px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    color: black;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.PROJ li:hover, .PROJ li.active {
-    background-color: #f2f2f2;  /* Light grey contemporary background for active or hovered item */
-    transform: scale(1.002); /* Slightly scale up on hover */
-    border-radius: 8px; /* Rounded corners for a modern look */
-}
-
-.activelis {
-    background-color: #f2f2f2;  /* Light grey contemporary background for active or hovered item */
-    transform: scale(1.002); /* Slightly scale up on hover */
-    border-radius: 8px; /* Rounded corners for a modern look */
-}
-
-.proj-hr {
-    width: 100%;
-    margin: 20px auto; /* Centers the HR horizontally */
-    border: none;
-    height: 1px;
-    background-color: #ccc; /* Adjust color as needed */
-}
-
-.CV_button {
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #333; /* GitHub's dark grey */
-  color: white;
-  text-decoration: none;
-  padding: 12px 18px;
-  border-radius: 6px;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s;
-  margin-top: 20px; /* Spacing from the image */
-  width: 60%; /* Remove the quotes around the width value */
-  margin-left: auto; /* Add this to center the element horizontally */
-  margin-right: auto; /* Add this to center the element horizontally */
-}
-
-.flex-containerp {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-    align-items: center;
-}
-
-.flex-containerp > div {
-    flex: 1;
-    padding: 20px;
-    margin: 5px;
-    align-items: center
-}
-
-.PROJ > h1 {
-    font-size: 40px;
-    font-weight: bold;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    text-align: center;
-    color: #333;
-}
-
-
-  .github-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #333; /* GitHub's dark grey */
-  color: white;
-  text-decoration: none;
-  padding: 12px 18px;
-  border-radius: 6px;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s;
-  margin-top: 20px; /* Spacing from the image */
-  width: 60%; /* Remove the quotes around the width value */
-  margin-left: auto; /* Add this to center the element horizontally */
-  margin-right: auto; /* Add this to center the element horizontally */
-}
-
-.github-link:hover, .github-link:focus {
-    background-color: #2c2f31; /* Lighter grey on hover/focus */
-    color: #fff;
-    text-decoration: none;
-}
-
-.github-icon {
-    font-size: 20px; /* Larger icon size */
-    margin-right: 10px; /* More space between the icon and text */
-}
- 
-
-.github-div { 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-    transform: translateY(20px);
-}
-
-
-
-/* Styling for headings */
-h1 {
-  font-size: 48px; /* Large size for main heading */
-  font-weight: 700; /* Bold font weight for headings */
-  margin: 10px 0;
-}
-
-h3 {
-  font-size: 24px; /* Appropriately smaller than h1 but still significant */
-  font-weight: 700; /* Bold font weight for subheadings */
-  margin: 10px 0;
-}
-
-/* Paragraph and preformatted text styles */
-p, blockquote, pre {
-  font-weight: 400; /* Normal font weight for text bodies and quotes */
-}
-
-blockquote, pre {
-  font-size: 17px; /* Specific size for blockquotes and preformatted text */
-}
-
-p {
-  font-size: 14px; /* Standard text size for paragraphs */
-}
-
-pre {
-  font-size: 11px; /* Smaller text size for code or preformatted areas */
-}
-.project-description {
-    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    color: #24292e;  /* GitHub-style text color */
-    background-color: #f6f8fa;  /* Light gray background similar to code blocks */
-    padding: 20px;
-    border-radius: 6px;
-}
-
-/* Style for keywords and important terms */
-.project-description strong {
-    color: #0366d6;  /* GitHub-style blue for emphasis */
-    font-weight: 600;
-}
-
-/* Style for bullet points */
-.project-description ul {
-    list-style-type: none;
-    padding-left: 20px;
-}
-
-.project-description ul li::before {
-    content: "•";
-    color: #586069;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
-}
-
-.github-link.disabled {
-    color: #888;
-    cursor: not-allowed;
-    opacity: 0.7;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-}
-
-.github-link.disabled:hover {
-    text-decoration: none;
-}
-
-.project-link {
-    color: #007bff;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.project-link:hover {
-    text-decoration: underline;
-    color: #0056b3;
+@media(max-width:520px){
+header{gap:10px;flex-wrap:wrap}
+nav{margin-left:auto;gap:12px}
+h1{font-size:18px}
+.intro{padding:24px 0 36px}
+.portrait{width:95px;height:118px;margin:0 0 8px 18px}
 }
